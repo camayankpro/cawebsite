@@ -159,3 +159,6 @@
   body.printing-checklist .chk-print-only { display: block !important; font-size: 11px; color: #555; margin-top: 18px; }
   body.printing-checklist .mobile-bar, body.printing-checklist .contact-cluster { display: none !important; }
 }
+.lead-consent { display: flex; gap: 10px; align-items: flex-start; font-size: .8rem; color: #444; line-height: 1.5; margin: 4px 0 12px; }
+.lead-consent input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
+.lead-consent a { color: var(--accent-dark); font-weight: 600; }

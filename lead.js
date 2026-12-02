@@ -108,6 +108,7 @@
     var service = form.elements.service.value;
     var message = msgEl.value.replace(/\s+/g, ' ').trim().slice(0, 300);
     if (name.length < 2) { showErr('Please enter your name.', form.elements.name); return; }
+    if (!form.elements.consent || !form.elements.consent.checked) { showErr('Please tick the consent box to continue.', form.elements.consent); return; }
     if (!/^[6-9]\d{9}$/.test(phone)) { showErr('Please enter a valid 10-digit mobile number.', form.elements.phone); return; }
     errEl.hidden = true;
 

@@ -44,18 +44,58 @@ var TX_BASE = (function () {
   if (window.top !== window.self) return;
   var GA_ID = 'G-DNF0748CLY';
 
-  // Inject gtag.js
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-  document.head.appendChild(s);
-
-  // Init
+  // Analytics loads only after the visitor accepts (DPDP consent). Events are queued until then.
   window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-  window.gtag = gtag;
-  gtag('js', new Date());
-  gtag('config', GA_ID);
+  window.gtag = function () { dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  var CONSENT_KEY = 'tx_cookie_consent';
+  function loadGA() {
+    if (window.__txGA) return;
+    window.__txGA = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.gtag('config', GA_ID);
+  }
+  function getConsent() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
+  function setConsent(v) { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) { /* storage blocked */ } }
+  window.txCookieSettings = function () { showBanner(true); };
+
+  var BANNER_CSS = '#tx-cookie{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#111;color:#fff;padding:14px 18px;font-family:Poppins,sans-serif;font-size:13px;line-height:1.5;box-shadow:0 -4px 18px rgba(0,0,0,.25)}' +
+    '#tx-cookie .tx-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}' +
+    '#tx-cookie p{margin:0;flex:1 1 520px;color:rgba(255,255,255,.88)}' +
+    '#tx-cookie a{color:#fff;text-decoration:underline}' +
+    '#tx-cookie .tx-btns{display:flex;gap:8px;flex-wrap:wrap}' +
+    '#tx-cookie button{font:inherit;font-weight:700;padding:9px 16px;border-radius:6px;border:1.5px solid #fff;background:transparent;color:#fff;cursor:pointer}' +
+    '#tx-cookie button.tx-yes{background:#FF3333;border-color:#FF3333}' +
+    '@media(max-width:768px){#tx-cookie{bottom:62px}}';
+
+  function showBanner(force) {
+    if (!force && getConsent()) return;
+    if (document.getElementById('tx-cookie')) return;
+    document.head.insertAdjacentHTML('beforeend', '<style>' + BANNER_CSS + '</style>');
+    var b = document.createElement('div');
+    b.id = 'tx-cookie';
+    b.setAttribute('role', 'dialog');
+    b.setAttribute('aria-label', 'Cookie and analytics choice');
+    b.innerHTML = '<div class="tx-in"><p>We use Google Analytics to understand how this website is used. It loads only if you accept. ' +
+      'Read our <a href="' + TX_BASE + 'main/privacy-policy.html">Privacy Policy</a> (<a href="' + TX_BASE + 'main/privacy-policy-hi.html">Hindi</a>).</p>' +
+      '<div class="tx-btns"><button type="button" data-c="denied">Reject</button><button type="button" class="tx-yes" data-c="granted">Accept</button></div></div>';
+    document.body.appendChild(b);
+    b.addEventListener('click', function (e) {
+      var v = e.target && e.target.getAttribute('data-c');
+      if (!v) return;
+      setConsent(v);
+      if (v === 'granted') loadGA();
+      b.parentNode.removeChild(b);
+    });
+  }
+  if (getConsent() === 'granted') loadGA();
+  if (!getConsent()) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { showBanner(false); });
+    else showBanner(false);
+  }
 
   // Shared analytics context: page path, hub and page type (used by common.js and lead.js)
   window.txCtx = function () {
@@ -194,6 +234,7 @@ var TX_BASE = (function () {
           '<a href="' + TX_BASE + 'index.html#contact">Contact Us</a>' +
           '<a href="' + TX_BASE + 'main/disclaimer.html">Disclaimer</a>' +
           '<a href="' + TX_BASE + 'main/privacy-policy.html">Privacy Policy</a>' +
+          '<a href="#" onclick="txCookieSettings();return false;">Cookie Settings</a>' +
           '<a href="' + TX_BASE + 'main/city-guides.html">City Guides</a>' +
           '<a href="' + TX_BASE + 'main/sitemap.html">Sitemap</a>' +
         '</div>' +
@@ -218,7 +259,7 @@ var TX_BASE = (function () {
         '</div>' +
       '</div>' +
       '<div class="footer-bottom">' +
-        '<p>Copyright &copy; 2026 Agarwal Mayank &amp; Company | Chartered Accountants | All Rights Reserved. | <a href="' + TX_BASE + 'main/disclaimer.html" style="color:rgba(255,255,255,0.7);text-decoration:underline;">Disclaimer</a> | <a href="' + TX_BASE + 'main/privacy-policy.html" style="color:rgba(255,255,255,0.7);text-decoration:underline;">Privacy Policy</a></p>' +
+        '<p>Copyright &copy; 2026 Agarwal Mayank &amp; Company | Chartered Accountants | All Rights Reserved. | <a href="' + TX_BASE + 'main/disclaimer.html" style="color:rgba(255,255,255,0.7);text-decoration:underline;">Disclaimer</a> | <a href="' + TX_BASE + 'main/privacy-policy.html" style="color:rgba(255,255,255,0.7);text-decoration:underline;">Privacy Policy</a> | <a href="#" onclick="txCookieSettings();return false;" style="color:rgba(255,255,255,0.7);text-decoration:underline;">Cookie Settings</a></p>' +
       '</div>' +
     '</footer>';
 
