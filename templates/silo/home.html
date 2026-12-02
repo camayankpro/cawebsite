@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="favicon-192.png">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="{{ site }}/">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="silo.css">
+<meta name="geo.region" content="IN-UP"><meta name="geo.placename" content="Hapur, Uttar Pradesh">
+<meta name="geo.position" content="28.7300;77.7750"><meta name="ICBM" content="28.7300, 77.7750">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Agarwal Mayank &amp; Company">
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site }}/"><meta property="og:image" content="{{ site }}/og-image.png"><meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{ firm_schema }}</script>
+<script type="application/ld+json">{{ website_schema }}</script>
+<script type="application/ld+json">{{ faq_schema }}</script>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<header class="home-hero" id="top">
+  <div class="home-wrap">
+    <span class="tag">Chartered Accountants &middot; Hapur, Uttar Pradesh &middot; Serving India Online</span>
+    <h1>CA Services for GST, Income Tax, Company Registration &amp; Compliance</h1>
+    <p class="home-sub">Agarwal Mayank &amp; Company (TaxAMC) helps businesses and individuals across India with GST, income tax, tax audit, company and LLP registration, ROC compliance and business finance. Everything is handled online by Chartered Accountants.</p>
+    <div class="home-cta">
+      <a class="btn-red" href="{{ wa_url }}">Chat on WhatsApp &rarr;</a>
+      <a class="btn-line" href="tel:+919045222870">Call +91-9045222870</a>
+    </div>
+    <ul class="home-trust">
+      <li>Chartered Accountants</li><li>100% online across India</li><li>Office in Hapur, Uttar Pradesh</li><li>Clear scope before work starts</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="home-sec home-quick" aria-label="Quick answer">
+  <div class="home-wrap">
+    <h2>What does TaxAMC do?</h2>
+    <p><strong>TaxAMC is the online practice of Agarwal Mayank &amp; Company, a Chartered Accountant firm based in Hapur, Uttar Pradesh.</strong> We handle GST registration, returns and notices; income tax returns, tax audit and notices; private limited company, LLP and other business registrations; ROC annual compliance, accounting and payroll; and MSME, loan and funding support. Clients work with us by WhatsApp, phone and email from anywhere in India.</p>
+  </div>
+</section>
+
+<section class="home-sec" id="services">
+  <div class="home-wrap">
+    <h2>Our Services</h2>
+    <p class="home-lead">Choose an area to see detailed guides, procedures and how we help.</p>
+    <div class="home-grid">
+      {% for h in hubs %}
+      <article class="home-card">
+        <h3><a href="{{ h.href }}">{{ h.label }}</a></h3>
+        <p>{{ h.intro }}</p>
+        <ul>{% for c in h.top %}<li><a href="{{ c.href }}">{{ c.label }}</a></li>{% endfor %}</ul>
+        <a class="more" href="{{ h.href }}">All {{ h.label }} services &rarr;</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="home-sec home-alt" id="situations">
+  <div class="home-wrap">
+    <h2>Find Help for Your Situation</h2>
+    <p class="home-lead">The questions we are asked most often, with a guide for each.</p>
+    <div class="home-chips">
+      {% for s in situations %}<a href="{{ s.href }}">{{ s.label }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="home-sec" id="how">
+  <div class="home-wrap">
+    <h2>How We Work</h2>
+    <ol class="home-steps">
+      <li><strong>Tell us what you need.</strong> Send a short message on WhatsApp or call. A Chartered Accountant reviews your case.</li>
+      <li><strong>Get a clear scope and quote.</strong> We confirm the documents, the steps and the fee before any work begins.</li>
+      <li><strong>We handle it online.</strong> Filings, registrations and replies are prepared and submitted for you, and you get updates and copies.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="home-sec home-alt" id="about">
+  <div class="home-wrap">
+    <h2>About Agarwal Mayank &amp; Company</h2>
+    <p>Agarwal Mayank &amp; Company is a Chartered Accountant firm with its office at 1097, Surya Vihar, Delhi Road, Hapur, Uttar Pradesh. We operate online as <strong>TaxAMC</strong> so that businesses anywhere in India can get professional taxation, audit, compliance and advisory support without visiting an office.</p>
+    <p>The guides on this website are prepared by our Chartered Accountant team to explain Indian tax and company law in plain language. Laws change often, so each guide should be read together with advice for your own facts. See our <a href="main/disclaimer.html">disclaimer</a>.</p>
+    <p>We serve clients in Hapur, Ghaziabad, Meerut, Noida and Delhi NCR in person where needed, and clients across India online. Local visitors can read about our <a href="main/ca-in-hapur.html">CA services in Hapur</a>.</p>
+  </div>
+</section>
+
+<section class="home-sec" id="specialised">
+  <div class="home-wrap">
+    <h2>Industry Specialisation</h2>
+    <p class="home-lead">Tax, GST and compliance support shaped around how your industry actually works.</p>
+    <div class="home-chips">
+      {% for i in industries %}<a href="{{ i.href }}">{{ i.label }}</a>{% endfor %}
+      <a class="all" href="{{ industries_href }}">All industries &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-sec home-alt" id="faq">
+  <div class="home-wrap">
+    <h2>Frequently Asked Questions</h2>
+    {% for f in faqs %}
+    <h3>{{ f.q }}</h3>
+    <p>{{ f.a|safe }}</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-sec" id="contact">
+  <div class="home-wrap home-contact">
+    <div>
+      <h2>Contact Us</h2>
+      <p><strong>Agarwal Mayank &amp; Company, Chartered Accountants</strong><br>1097, Surya Vihar, Delhi Road<br>Hapur &ndash; 245101, Uttar Pradesh, India</p>
+      <p>WhatsApp and phone: <a href="tel:+919045222870">+91-9045222870</a><br>Email: <a href="mailto:contact@taxamc.com">contact@taxamc.com</a></p>
+    </div>
+    <div class="home-cta-box">
+      <p>Tell us what you need and a Chartered Accountant will reply with the next steps.</p>
+      <a class="btn-red" href="{{ wa_url }}">Message Us on WhatsApp &rarr;</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="home-wrap"><p class="home-updated">Last updated: {{ updated }}. This page is for general information and is not legal or tax advice.</p></div>
+<div id="site-footer"></div>
+<script src="common.js"></script>
+<script>window.initPopup('📞', 'Need Help? Contact our CA team', 'I need assistance with CA services. Please get back to me.');</script>
+</body></html>

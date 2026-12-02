@@ -1,0 +1,11 @@
+{% macro cards(items) %}
+<div class="silo-grid">
+{% for it in items %}
+  <a class="silo-card" href="{{ it.href }}">
+    <strong>{{ it.label }}</strong>
+    {% if it.blurb %}<span>{{ it.blurb }}</span>{% endif %}
+    <em>Read more &rarr;</em>
+  </a>
+{% endfor %}
+</div>
+{% endmacro %}

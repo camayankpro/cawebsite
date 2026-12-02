@@ -1,0 +1,13 @@
+{% extends "silo/base.html" %}
+{% block body %}
+<div class="content">
+  <p>{{ intro }}</p>
+  {% for g in groups %}
+  <h2><a href="{{ g.href }}" style="color:inherit;text-decoration:none;">{{ g.label }}</a></h2>
+  {% for p in g.pillars %}
+  <p><strong><a href="{{ p.href }}">{{ p.label }}</a></strong></p>
+  {% if p.spokes %}<ul>{% for s in p.spokes %}<li><a href="{{ s.href }}">{{ s.label }}</a></li>{% endfor %}</ul>{% endif %}
+  {% endfor %}
+  {% endfor %}
+</div>
+{% endblock %}

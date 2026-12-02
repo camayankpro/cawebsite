@@ -1,0 +1,43 @@
+{% extends "silo/base.html" %}
+{% block body %}
+<div class="content sm-page">
+  <p class="sm-intro">All {{ total }} pages of the website in one place, grouped by service area. Search engines use the XML version, <a href="{{ base }}sitemap.xml">sitemap.xml</a>. Looking for guides with search? Open <a href="{{ base }}main/articles.html">All Guides &amp; Services</a>.</p>
+  <nav class="sm-jump" aria-label="Jump to a section">
+    <a href="#main">Main pages</a>{% for s in sections %}<a href="#{{ s.slug }}">{{ s.label }}</a>{% endfor %}{% if other or other_groups %}<a href="#more">More pages</a>{% endif %}<a href="#legal">Legal</a>
+  </nav>
+  <section class="sm-card" id="main">
+    <h2>Main pages <span class="sm-n">{{ main|length }}</span></h2>
+    <ul class="sm-list">{% for i in main %}<li><a href="{{ base }}{{ i.href[1:] }}">{{ i.label }}</a></li>{% endfor %}
+      <li><a href="{{ base }}main/articles.html">All Guides &amp; Services</a></li></ul>
+  </section>
+  {% for s in sections %}
+  <section class="sm-card" id="{{ s.slug }}">
+    <h2>{% if s.href %}<a href="{{ base }}{{ s.href[1:] }}">{{ s.label }}</a>{% else %}{{ s.label }}{% endif %} <span class="sm-n">{{ s.count }} pages</span></h2>
+    <div class="sm-cols">
+      {% for pl in s.pillars %}
+      <div class="sm-pillar">
+        <h3>{% if pl.href %}<a href="{{ base }}{{ pl.href[1:] }}">{{ pl.label }}</a>{% else %}{{ pl.label }}{% endif %}</h3>
+        {% if pl.spokes %}<ul class="sm-list">{% for i in pl.spokes %}<li><a href="{{ base }}{{ i.href[1:] }}">{{ i.label }}</a></li>{% endfor %}</ul>{% endif %}
+      </div>
+      {% endfor %}
+      {% if s.pages %}
+      <div class="sm-pillar"><h3>{{ s.label }} pages</h3>
+        <ul class="sm-list">{% for i in s.pages %}<li><a href="{{ base }}{{ i.href[1:] }}">{{ i.label }}</a></li>{% endfor %}</ul></div>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+  {% if other or other_groups %}
+  <section class="sm-card" id="more">
+    <h2>More pages <span class="sm-n">{{ other|length if other else other_groups|sum(attribute='count') }} pages</span></h2>
+    {% if other %}<ul class="sm-list sm-cols-list">{% for i in other %}<li><a href="{{ base }}{{ i.href[1:] }}">{{ i.label }}</a></li>{% endfor %}</ul>
+    {% else %}<ul class="sm-list">{% for g in other_groups %}<li><a href="{{ base }}main/sitemap-{{ g.n }}.html">Part {{ g.n }}: {{ g.first }} to {{ g.last }}</a> <span class="sm-n">{{ g.count }} pages</span></li>{% endfor %}</ul>{% endif %}
+  </section>
+  {% endif %}
+  <section class="sm-card" id="legal">
+    <h2>Legal <span class="sm-n">{{ legal|length }}</span></h2>
+    <ul class="sm-list">{% for i in legal %}<li><a href="{{ base }}{{ i.href[1:] }}">{{ i.label }}</a></li>{% endfor %}</ul>
+  </section>
+  <p class="art-foot">This page is generated from the pages that exist on the site. Last updated {{ updated }}.</p>
+</div>
+{% endblock %}

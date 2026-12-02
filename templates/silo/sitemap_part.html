@@ -1,0 +1,8 @@
+{% extends "silo/base.html" %}
+{% block body %}
+<div class="content sm-page">
+  <p class="sm-intro">Part {{ current }} of {{ parts|length }}, listed alphabetically. Back to the <a href="{{ base }}main/sitemap.html">main sitemap</a>.</p>
+  <section class="sm-card"><ul class="sm-list sm-cols-list">{% for i in items %}<li><a href="{{ base }}{{ i.href[1:] }}">{{ i.label }}</a></li>{% endfor %}</ul></section>
+  <p class="art-foot">{% for g in parts %}{% if g.n == current %}<strong>Part {{ g.n }}</strong>{% else %}<a href="{{ base }}main/sitemap-{{ g.n }}.html">Part {{ g.n }}</a>{% endif %}{% if not loop.last %} | {% endif %}{% endfor %}</p>
+</div>
+{% endblock %}

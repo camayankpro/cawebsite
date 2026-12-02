@@ -1,0 +1,25 @@
+{# Lead box: WhatsApp-only enquiry form, no backend. Logic lives in lead.js. #}
+<section class="lead-box" id="lead-box" aria-labelledby="lead-title">
+  <p class="lead-title" id="lead-title">Discuss {{ label }} with a Chartered Accountant</p>
+  <p class="lead-sub">Share a few details and continue the conversation on WhatsApp.</p>
+  <form id="lead-form" novalidate>
+    <div class="lead-row">
+      <label class="lead-field"><span>Name</span>
+        <input type="text" name="name" autocomplete="name" maxlength="60" required placeholder="Your name"></label>
+      <label class="lead-field"><span>Mobile number</span>
+        <input type="tel" name="phone" autocomplete="tel-national" inputmode="numeric" maxlength="16" required placeholder="10-digit mobile number"></label>
+    </div>
+    <label class="lead-field"><span>Service</span>
+      <select name="service">
+        {% for h in hub_links %}<option value="{{ h.label|e }}"{% if h.label == hub_label %} selected{% endif %}>{{ h.label|e }}</option>
+        {% endfor %}<option value="Other / Not sure">Other / Not sure</option>
+      </select></label>
+    <label class="lead-field"><span>Message (optional)</span>
+      <textarea name="message" rows="3" maxlength="300" placeholder="Briefly describe your requirement"></textarea>
+      <small class="lead-count" aria-live="off">0/300</small></label>
+    <p class="lead-msg lead-err" role="alert" hidden></p>
+    <button type="submit" class="lead-btn">Continue on WhatsApp &rarr;</button>
+    <p class="lead-msg lead-ok" role="status" hidden>WhatsApp has been opened with your details. Please press Send in WhatsApp to complete your enquiry.</p>
+    <p class="lead-privacy">Your details are used only to handle your enquiry. Read our <a href="{{ base }}main/privacy-policy.html">Privacy Policy</a>.</p>
+  </form>
+</section>

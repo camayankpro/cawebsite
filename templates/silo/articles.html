@@ -1,0 +1,59 @@
+{% extends "silo/base.html" %}
+{% block body %}
+<div class="content art-page">
+  <p class="art-intro">Browse {{ cards|length }} guides from Agarwal Mayank &amp; Company, Chartered Accountants. Search by topic, or filter by service area.</p>
+  <div class="art-tools">
+    <input type="search" id="art-search" class="art-search" placeholder="Search guides, for example GST registration, ITR, LLP" aria-label="Search guides" autocomplete="off">
+    <div class="chips" role="group" aria-label="Filter by service area">
+      <button type="button" class="chip is-on" data-hub="all" aria-pressed="true">All <span>{{ cards|length }}</span></button>
+      {% for c in chips %}<button type="button" class="chip" data-hub="{{ c.slug }}" aria-pressed="false">{{ c.label }} <span>{{ c.n }}</span></button>
+      {% endfor %}
+    </div>
+    <p class="art-count" id="art-count" aria-live="polite"></p>
+  </div>
+  <div class="art-grid" id="art-grid">
+    {% for c in cards %}<a class="art-card" href="{{ base }}{{ c.href[1:] }}" data-hub="{{ c.hubslug }}" data-text="{{ (c.title ~ ' ' ~ c.desc ~ ' ' ~ c.pillar ~ ' ' ~ c.hub)|lower|e }}">
+      <span class="art-tags"><span class="art-tag">{{ c.hub }}</span>{% if c.pillar and c.pillar != c.hub %}<span class="art-pillar">{{ c.pillar }}</span>{% endif %}</span>
+      <span class="art-title">{{ c.title }}</span>
+      <span class="art-desc">{{ c.desc }}</span>
+      <span class="art-more">Read the guide &rarr;</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="art-empty" id="art-empty" hidden>No guides match your search. Try a shorter word, or choose All.</p>
+  <p class="art-foot">Looking for a specific page? See the complete <a href="{{ base }}main/sitemap.html">sitemap</a>.</p>
+</div>
+<script>
+(function () {
+  var q = document.getElementById('art-search'), grid = document.getElementById('art-grid');
+  var cards = Array.prototype.slice.call(grid.children), chips = document.querySelectorAll('.chip');
+  var countEl = document.getElementById('art-count'), emptyEl = document.getElementById('art-empty');
+  var hub = 'all', timer = null;
+  function apply() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    cards.forEach(function (c) {
+      var ok = (hub === 'all' || c.getAttribute('data-hub') === hub), t = c.getAttribute('data-text');
+      for (var i = 0; ok && i < words.length; i++) if (t.indexOf(words[i]) < 0) ok = false;
+      c.hidden = !ok; if (ok) shown++;
+    });
+    countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' guides';
+    emptyEl.hidden = shown !== 0;
+  }
+  Array.prototype.forEach.call(chips, function (b) {
+    b.addEventListener('click', function () {
+      hub = b.getAttribute('data-hub');
+      Array.prototype.forEach.call(chips, function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+      if (typeof window.gtag === 'function') window.gtag('event', 'guide_filter', { hub_filter: hub });
+    });
+  });
+  q.addEventListener('input', function () {
+    apply(); clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (q.value.trim().length > 2 && typeof window.gtag === 'function') window.gtag('event', 'search', { search_term: q.value.trim().slice(0, 60) });
+    }, 900);
+  });
+  apply();
+})();
+</script>
+{% endblock %}

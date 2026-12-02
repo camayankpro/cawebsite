@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="{{ base }}favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ base }}favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ base }}favicon-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="{{ base }}favicon-192.png">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+{% if noindex %}<meta name="robots" content="noindex,follow">{% endif %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ base }}common.css">
+<link rel="stylesheet" href="{{ base }}silo.css">
+<meta name="geo.region" content="IN-UP">
+<meta name="geo.placename" content="Hapur, Uttar Pradesh">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agarwal Mayank &amp; Company">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="https://taxamc.com/og-image.png">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{ firm_schema }}</script>
+<script type="application/ld+json">{{ page_schema }}</script>
+<script type="application/ld+json">{{ breadcrumb_schema }}</script>
+</head>
+<body data-hub="{{ hub_slug|default('') }}" data-page-type="{{ page_type|default('') }}">
+<div id="site-nav"></div>
+<div class="hero">
+  <span class="tag">{{ tag }}</span>
+  <h1>{{ h1 }}</h1>
+  <div class="meta"><span>&#128197; Updated Regularly</span><span>&#9997;&#65039; Agarwal Mayank &amp; Company, CA</span></div>
+</div>
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+  {% for c in crumbs %}{% if not loop.last %}<a href="{{ c.href }}">{{ c.name }}</a><span class="sep">&rsaquo;</span>{% else %}<span class="current">{{ c.name }}</span>{% endif %}{% endfor %}
+  </nav>
+  {% block body %}{% endblock %}
+</div>
+<nav class="silo-hubs" aria-label="Our services"><strong>Our Services:</strong>{% for h in hub_links %} <a href="{{ h.href }}">{{ h.label }}</a>{% endfor %}</nav>
+<div id="site-footer"></div>
+<script src="{{ base }}common.js"></script>
+<script src="{{ base }}lead.js"></script>
+</body></html>
