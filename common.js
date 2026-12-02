@@ -208,13 +208,13 @@ var TX_BASE = (function () {
         '</div>' +
         '<div class="footer-section">' +
           '<h3>Contact Us</h3>' +
-          '<p style="line-height:1.8;"><strong>&#128205; Office Address:</strong><br>1097, Surya Vihar, Delhi Road<br>Hapur - 245101, Uttar Pradesh</p>' +
+          '<p style="line-height:1.8;"><strong>Office Address:</strong><br>1097, Surya Vihar, Delhi Road<br>Hapur - 245101, Uttar Pradesh</p>' +
           '<a href="https://www.google.com/maps?client=opera&oe=UTF-8&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KdfbVE6lhQw5MaPv3FjSHS9d&daddr=1097,+Surya+Vihar,+Delhi+-+Meerut+Expy,+Hapur,+Uttar+Pradesh+245101" ' +
              'target="_blank" class="map-btn">' +
-             '&#128205; View on Google Maps</a>' +
-          '<p><strong>&#9990;&#65039; Phone:</strong> <a href="tel:+919045222870" style="color:rgba(255,255,255,0.9);text-decoration:underline;">+91-9045222870</a></p>' +
-          '<p><strong>&#9993;&#65039; Email:</strong> <a href="#" id="emailLink" style="color:rgba(255,255,255,0.9);text-decoration:underline;"></a></p>' +
-          '<p><strong>&#127757; Service Area:</strong> Serving India digitally</p>' +
+             'View on Google Maps</a>' +
+          '<p><strong>Phone:</strong> <a href="tel:+919045222870" style="color:rgba(255,255,255,0.9);text-decoration:underline;">+91-9045222870</a></p>' +
+          '<p><strong>Email:</strong> <a href="#" id="emailLink" style="color:rgba(255,255,255,0.9);text-decoration:underline;"></a></p>' +
+          '<p><strong>Service Area:</strong> Serving India digitally</p>' +
         '</div>' +
       '</div>' +
       '<div class="footer-bottom">' +
