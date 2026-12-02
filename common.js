@@ -194,6 +194,7 @@ var TX_BASE = (function () {
           '<a href="' + TX_BASE + 'index.html#contact">Contact Us</a>' +
           '<a href="' + TX_BASE + 'main/disclaimer.html">Disclaimer</a>' +
           '<a href="' + TX_BASE + 'main/privacy-policy.html">Privacy Policy</a>' +
+          '<a href="' + TX_BASE + 'main/city-guides.html">City Guides</a>' +
           '<a href="' + TX_BASE + 'main/sitemap.html">Sitemap</a>' +
         '</div>' +
         '<div class="footer-section">' +
