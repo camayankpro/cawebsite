@@ -259,28 +259,38 @@ body { font-family: 'Poppins', sans-serif; color: #333; background: #f5f7fa; }
 @media (max-width: 768px) { .nav-cta-btn { display: none; } }
 
 /* Mobile floating pill — bottom-left, mirrors WhatsApp at bottom-right */
-.mobile-cta-pill { display: none; }
+/* ── Mobile sticky bar (WhatsApp + Call), injected by common.js ── */
+.mobile-bar { display: none; }
 @media (max-width: 768px) {
-    .mobile-cta-pill {
+    .mobile-bar {
         display: flex;
         position: fixed;
-        bottom: 20px;
-        left: 20px;
-        z-index: 999;
-        align-items: center;
-        gap: 7px;
-        background: var(--accent);
+        left: 0; right: 0; bottom: 0;
+        z-index: 1000;
+        gap: 8px;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+        background: #fff;
+        border-top: 1px solid #e5e5e5;
+        box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
+        transition: transform 0.25s ease;
+    }
+    .mobile-bar.mb-hide { transform: translateY(110%); }
+    .mb-btn {
+        flex: 1;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        height: 46px;
+        border-radius: 8px;
         color: #fff !important;
         text-decoration: none !important;
-        font-family: 'Poppins', sans-serif;
-        font-weight: 700;
-        font-size: 0.78rem;
-        padding: 0 14px;
-        height: 50px;
-        border-radius: 25px;
-        box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.45);
-        white-space: nowrap;
+        font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.9rem;
     }
+    .mb-btn svg { width: 20px; height: 20px; fill: #fff; flex: none; }
+    .mb-wa { background: var(--wa-green); }
+    .mb-call { background: var(--accent); }
+    /* keep the footer clear of the bar (padding on the dark footer, so no light strip shows below it) */
+    body.has-mobile-bar { padding-bottom: 0; }
+    body.has-mobile-bar .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+    body.has-mobile-bar .contact-cluster { display: none; }
 }
 
 

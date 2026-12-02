@@ -1,11 +1,11 @@
 /* Base path: pages inside articles/ need ../ before shared files */
 var TX_BASE = (function () {
-  // Count folders below the site root. Pages live in articles/, main/ or services/
+  // Count folders below the site root. Pages live in articles/, main/, services/ or the 6 silo folders (gst, direct-tax, ...)
   // (and articles/<group>/), so count from the first known folder name.
   var dirs = window.location.pathname.split('/').slice(0, -1);
   var idx = -1;
   for (var i = 0; i < dirs.length; i++) {
-    if (['articles', 'main', 'services'].indexOf(dirs[i]) >= 0) { idx = i; break; }
+    if (['articles', 'main', 'services', 'gst', 'direct-tax', 'business-setup', 'corporate-compliance', 'schemes-and-finance', 'industries'].indexOf(dirs[i]) >= 0) { idx = i; break; }
   }
   return idx >= 0 ? new Array(dirs.length - idx + 1).join('../') : '';
 })();
@@ -37,7 +37,7 @@ var TX_BASE = (function () {
 
 /* ── GA4 — Google Analytics 4 ───────────────────────────────
    Measurement ID: G-DNF0748CLY
-   Tracks: page views + WhatsApp clicks (as 'whatsapp_click' event)
+   Tracks: page views, whatsapp_click and call_click (with location, hub, page_type). Lead form and scroll events are in lead.js
    ─────────────────────────────────────────────────────────── */
 (function () {
   // Skip analytics when this page is shown inside the theme selector preview
@@ -57,16 +57,52 @@ var TX_BASE = (function () {
   gtag('js', new Date());
   gtag('config', GA_ID);
 
-  // Track every WhatsApp link click as a Lead event
+  // Shared analytics context: page path, hub and page type (used by common.js and lead.js)
+  window.txCtx = function () {
+    var HUBS = ['gst', 'direct-tax', 'business-setup', 'corporate-compliance', 'schemes-and-finance', 'industries'];
+    var path = window.location.pathname;
+    var segs = path.split('/').filter(Boolean);
+    var b = document.body || {};
+    var ds = b.dataset || {};
+    var hub = ds.hub || '', type = ds.pageType || '';
+    if (!hub || !type) {
+      var idx = -1;
+      for (var i = 0; i < segs.length; i++) { if (HUBS.indexOf(segs[i]) >= 0) { idx = i; break; } }
+      if (idx >= 0) {
+        var depth = segs.slice(idx + 1).filter(function (x) { return !/\.html$/.test(x); }).length;
+        if (!hub) hub = segs[idx];
+        if (!type) type = depth === 0 ? 'hub' : (depth === 1 && hub !== 'industries') ? 'pillar' : 'spoke';
+      } else {
+        var first = segs[0] || '';
+        if (!hub) hub = (first === 'main' || first === 'articles') ? first : 'home';
+        if (!type) type = (hub === 'home') ? 'home' : 'info';
+      }
+    }
+    return { page_path: path, hub: hub, page_type: type };
+  };
+
+  // Where on the page was a contact link clicked
+  function txLocation(el) {
+    var tagged = el.closest('[data-loc]');
+    if (tagged) return tagged.getAttribute('data-loc');
+    if (el.closest('.navbar')) return 'nav';
+    if (el.closest('.cta, .cta-box')) return 'cta';
+    if (el.closest('.contact-cluster')) return 'float';
+    if (el.closest('.footer')) return 'footer';
+    return 'content';
+  }
+
+  // Track WhatsApp and call link clicks as lead events
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('a[href*="wa.me"]');
+    var el = e.target.closest ? e.target.closest('a[href*="wa.me"], a[href^="tel:"]') : null;
     if (!el) return;
-    var page = window.location.pathname.split('/').pop() || 'index.html';
-    gtag('event', 'whatsapp_click', {
-      event_category: 'Lead',
-      event_label: page,
-      page_location: window.location.href
-    });
+    var isCall = el.getAttribute('href').indexOf('tel:') === 0;
+    var p = window.txCtx();
+    p.location = txLocation(el);
+    p.event_category = 'Lead';
+    p.event_label = window.location.pathname.split('/').pop() || 'index.html';
+    p.page_location = window.location.href;
+    gtag('event', isCall ? 'call_click' : 'whatsapp_click', p);
   });
 })();
 
@@ -157,7 +193,17 @@ var TX_BASE = (function () {
           '<a href="' + TX_BASE + 'main/articles.html">Articles</a>' +
           '<a href="' + TX_BASE + 'index.html#contact">Contact Us</a>' +
           '<a href="' + TX_BASE + 'main/disclaimer.html">Disclaimer</a>' +
+          '<a href="' + TX_BASE + 'main/privacy-policy.html">Privacy Policy</a>' +
           '<a href="' + TX_BASE + 'main/sitemap.html">Sitemap</a>' +
+        '</div>' +
+        '<div class="footer-section">' +
+          '<h3>Our Services</h3>' +
+          '<a href="' + TX_BASE + 'gst/">GST</a>' +
+          '<a href="' + TX_BASE + 'direct-tax/">Income Tax &amp; Audit</a>' +
+          '<a href="' + TX_BASE + 'business-setup/">Business Setup</a>' +
+          '<a href="' + TX_BASE + 'corporate-compliance/">Corporate Compliance</a>' +
+          '<a href="' + TX_BASE + 'schemes-and-finance/">Schemes &amp; Finance</a>' +
+          '<a href="' + TX_BASE + 'industries/">Industries</a>' +
         '</div>' +
         '<div class="footer-section">' +
           '<h3>Contact Us</h3>' +
@@ -171,7 +217,7 @@ var TX_BASE = (function () {
         '</div>' +
       '</div>' +
       '<div class="footer-bottom">' +
-        '<p>Copyright &copy; 2026 Agarwal Mayank &amp; Company | Chartered Accountants | All Rights Reserved. | <a href="' + TX_BASE + 'main/disclaimer.html" style="color:rgba(255,255,255,0.7);text-decoration:underline;">Disclaimer</a></p>' +
+        '<p>Copyright &copy; 2026 Agarwal Mayank &amp; Company | Chartered Accountants | All Rights Reserved. | <a href="' + TX_BASE + 'main/disclaimer.html" style="color:rgba(255,255,255,0.7);text-decoration:underline;">Disclaimer</a> | <a href="' + TX_BASE + 'main/privacy-policy.html" style="color:rgba(255,255,255,0.7);text-decoration:underline;">Privacy Policy</a></p>' +
       '</div>' +
     '</footer>';
 
@@ -266,6 +312,26 @@ var TX_BASE = (function () {
 (function injectContactUI() {
     var WA = 'https://wa.me/919045222870?text=Hello!%20I%20am%20interested%20in%20your%20CA%20services.%20Please%20contact%20me.';
 
+    /* Sticky bar: hide on scroll down, show on scroll up, hide while typing in a form field */
+    function initMobileBar(bar) {
+        var lastY = window.pageYOffset, ticking = false, typing = false;
+        function update() {
+            ticking = false;
+            var y = window.pageYOffset, d = y - lastY;
+            var atBottom = (window.innerHeight + y) >= document.documentElement.scrollHeight - 4;
+            if (typing) return;
+            if (y < 80 || atBottom || d < -6) bar.classList.remove('mb-hide');
+            else if (d > 6) bar.classList.add('mb-hide');
+            if (Math.abs(d) > 6) lastY = y;
+        }
+        window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+        }, { passive: true });
+        function isField(t) { return t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName); }
+        document.addEventListener('focusin', function (e) { if (isField(e.target)) { typing = true; bar.classList.add('mb-hide'); } });
+        document.addEventListener('focusout', function (e) { if (isField(e.target)) { typing = false; lastY = window.pageYOffset; bar.classList.remove('mb-hide'); } });
+    }
+
     function inject() {
         /* Desktop nav button */
         var burger = document.getElementById('burgerMenu');
@@ -283,15 +349,23 @@ var TX_BASE = (function () {
             actions.appendChild(burger);
         }
 
-        /* Mobile floating pill */
-        if (!document.querySelector('.mobile-cta-pill')) {
-            var pill = document.createElement('a');
-            pill.className = 'mobile-cta-pill';
-            pill.href = WA;
-            pill.target = '_blank';
-            pill.rel = 'noopener noreferrer';
-            pill.innerHTML = '&#128222; Contact Us';
-            document.body.appendChild(pill);
+        /* Mobile sticky bar: WhatsApp + Call (hidden on desktop by CSS) */
+        if (!document.getElementById('mobile-bar')) {
+            var bar = document.createElement('div');
+            bar.id = 'mobile-bar';
+            bar.className = 'mobile-bar';
+            bar.setAttribute('role', 'navigation');
+            bar.setAttribute('aria-label', 'Contact us');
+            bar.innerHTML =
+                '<a class="mb-btn mb-wa" data-loc="sticky_bar" href="' + WA + '" target="_blank" rel="noopener noreferrer">' +
+                  '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.825.737 5.607 2.137 8.048L0 32l7.933-2.127A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.467a13.43 13.43 0 01-7.07-1.87l-.507-.292-5.245 1.407 1.417-5.26-.321-.523A13.43 13.43 0 012.5 16C2.5 8.556 8.556 2.5 16 2.5S29.5 8.556 29.5 16 23.444 29.467 16 29.467zm7.803-10.192c-.297-.149-1.757-.867-2.03-.967-.272-.099-.47-.149-.669.148s-.768.967-.941 1.166c-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059s-.018-.458.13-.606c.134-.133.297-.347.446-.521s.198-.297.297-.495c.099-.198.05-.372-.025-.521s-.669-1.611-.916-2.206c-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.571-.01s-.52.074-.793.372c-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.757-.719 2.006-1.413.248-.694.248-1.289.173-1.413s-.272-.198-.571-.347z"/></svg>' +
+                  '<span>WhatsApp</span></a>' +
+                '<a class="mb-btn mb-call" data-loc="sticky_bar" href="tel:+919045222870">' +
+                  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C9.4 21 3 14.6 3 7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>' +
+                  '<span>Call</span></a>';
+            document.body.appendChild(bar);
+            document.body.classList.add('has-mobile-bar');
+            initMobileBar(bar);
         }
     }
 

@@ -1,29 +1,30 @@
-# taxamc.com — robots.txt
-# https://taxamc.com
-
+# taxamc.com - robots.txt
 User-agent: *
 Allow: /
 
-# Sitemap location
+# AI search and assistant crawlers are welcome (GEO). Remove a block below to opt out.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://taxamc.com/sitemap.xml
-Sitemap: https://taxamc.com/sitemap-cities.xml
-Sitemap: https://taxamc.com/sitemap-industrial.xml
-Sitemap: https://taxamc.com/sitemap-industry.xml
-
-# Crawl-delay (be polite to servers)
-Crawl-delay: 1
-
-# Specific crawler directives
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 0
-
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Slurp
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
