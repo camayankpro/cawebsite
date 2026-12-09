@@ -179,6 +179,8 @@ HUBS = [
          dict(slug="fssai-registration", label="FSSAI Registration", source=A+"company/article-fssai-registration.html"),
          dict(slug="fssai-documents-required", label="FSSAI Registration and Licence: Documents Required", source=None),
          dict(slug="import-export-code", label="Import Export Code (IEC)", source=A+"company/article-import-export-code.html"),
+         dict(slug="icegate-registration", label="ICEGATE Registration", source=None),
+         dict(slug="ad-code-registration", label="AD Code Registration", source=None),
          dict(slug="trade-license-shop-act", label="Trade Licence & Shop Act", source=A+"company/article-trade-license-shop-act.html"),
          dict(slug="startup-india", label="Startup India Recognition", source=A+"company/article-startup-india.html"),
          dict(slug="pan-card", label="PAN Card", source=A+"loans/article-pan-card.html"),
@@ -288,6 +290,39 @@ HUBS = [
          dict(slug="virtual-cfo", label="Virtual CFO", source=A+"accounting/article-virtual-cfo.html"),
          dict(slug="mis-reporting", label="MIS Reporting", source=A+"accounting/article-mis-reporting.html"),
         ]),
+  ]),
+
+ # ------------------------------------------------- FREELANCERS, CREATORS, GIG
+ dict(slug="freelancers-creators", label="Freelancers, Creators & Gig Workers", title="Tax and Registration for Freelancers, Creators and Gig Workers",
+  intro="Tax, GST and business setup for freelancers, influencers, YouTubers, gig and platform workers, and online sellers.",
+  pillars=[
+   dict(slug="gst", label="GST for Freelancers and Creators", anchor="GST for freelancers and creators",
+        intro="When freelancers and creators must register for GST, how exports of services work, and how foreign platform income is treated.", source=None,
+        spokes=[dict(slug="freelancer-gst-registration", label="Freelancer GST Registration: Threshold and Exports", source=None),
+                dict(slug="digital-services-foreign-income", label="GST on Digital Services and Foreign Platform Income", source=None)]),
+   dict(slug="income-tax", label="Income Tax for Creators", anchor="income tax for creators",
+        intro="How brand deals, AdSense and sponsorship income is taxed, and what records to keep.", source=None,
+        spokes=[dict(slug="influencer-youtuber-income-tax", label="Influencer and YouTuber Income Tax", source=None),
+                dict(slug="sponsorship-brand-deal-gst-tds", label="Sponsorship and Brand Deals: GST and TDS", source=None)]),
+   dict(slug="gig-workers", label="Gig and Platform Workers", anchor="tax for gig and platform workers",
+        intro="Tax and GST for delivery, cab and home-service workers who earn through an app or aggregator.", source=None,
+        spokes=[dict(slug="gig-platform-workers-tax", label="Gig and Platform Workers: Tax and Registration", source=None)]),
+   dict(slug="online-sellers", label="Online Sellers", anchor="GST and income tax for online sellers",
+        intro="GST and income tax for sellers on Shopify, Etsy, Meesho, Flipkart and other marketplaces.", source=None,
+        spokes=[dict(slug="online-sellers-gst-income-tax", label="Online Sellers: GST and Income Tax on Shopify, Etsy and Meesho", source=None)]),
+   dict(slug="business-setup", label="Freelancer Business Setup", anchor="business setup for freelancers",
+        intro="Whether a freelancer should work as a proprietor or set up an LLP, and what each option requires.", source=None,
+        spokes=[dict(slug="freelancer-business-setup", label="Freelancer Business Setup: Proprietorship or LLP", source=None)]),
+  ]),
+
+ # ------------------------------------------- EXPORT AND INTERNATIONAL SERVICES
+ dict(slug="export-international", label="Export and International Services", title="Export of Services and International Work: GST, FEMA and Company Setup",
+  intro="GST, export and FEMA rules for service exporters, and company set-up for businesses that work with clients abroad, including US staffing firms.",
+  pillars=[
+   dict(slug="us-staffing", label="US Staffing Companies", anchor="services for US staffing companies",
+        intro="GST, export and registration for Indian businesses that provide staffing and recruitment services to US clients.", source=None,
+        spokes=[dict(slug="us-staffing-gst-export-lut", label="US Staffing Services: GST, Export and LUT", source=None),
+                dict(slug="us-staffing-company-registration", label="Company Registration for US Staffing Services", source=None)]),
   ]),
 ]
 

@@ -450,7 +450,8 @@ def main():
             "hasOfferCatalog": {"@type": "OfferCatalog", "name": "CA services",
                 "itemListElement": [{"@type": "OfferCatalog", "name": c["label"], "url": SITE + "/" + c["href"]} for c in hub_cards]}})
         web = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
-               "name": "TaxAMC - Agarwal Mayank & Company", "publisher": {"@id": SITE + "/#business"}, "inLanguage": "en-IN"}
+               "name": "TaxAMC | CA Mayank Agarwal", "alternateName": ["TaxAMC", "Agarwal Mayank & Company"],
+               "publisher": {"@id": SITE + "/#business"}, "inLanguage": "en-IN"}
         faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": plain(f["a"])}} for f in faqs]}
         write_text("index.html", env.get_template("silo/home.html").render(
@@ -460,6 +461,19 @@ def main():
             faq_schema=json.dumps(faq_schema, ensure_ascii=False)))
     elif os.path.isfile(os.path.join(a.legacy, "index.html")):
         raw = fix_links(read(os.path.join(a.legacy, "index.html")), "", "", old2new)
+        if os.path.basename(os.path.dirname(os.path.join(a.out, "x"))) == os.path.basename(a.out) or True:
+            import home_content as _hc
+            raw = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + _hc.DESCRIPTION.replace("&", "&amp;") + m.group(2), raw, count=1)  # homepage meta description from home_content
+            raw = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + _hc.DESCRIPTION.replace("&", "&amp;") + m.group(2), raw, count=1)
+            raw = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")', lambda m: m.group(1) + _hc.DESCRIPTION.replace("&", "&amp;") + m.group(2), raw, count=1)
+            raw = re.sub(r"<title>.*?</title>", "<title>%s</title>" % _hc.TITLE.replace("&", "&amp;"), raw, count=1, flags=re.S)
+            raw = re.sub(r'"@type": "WebSite", "@id": "https://taxamc\.com/#website", "name": "[^"]*", "alternateName": \[[^\]]*\]',
+                         '"@type": "WebSite", "@id": "https://taxamc.com/#website", "name": "TaxAMC | CA Mayank Agarwal", "alternateName": ["TaxAMC", "Agarwal Mayank & Company"]', raw, count=1)  # Option A site name
+        raw = re.sub(r'"name": "TaxAMC",(\s*)"alternateName": "Agarwal Mayank & Company"', lambda m: '"name": "TaxAMC | CA Mayank Agarwal",' + m.group(1) + '"alternateName": ["TaxAMC", "Agarwal Mayank & Company"]', raw, count=1)  # Option A site name in homepage WebSite schema
+        raw = re.sub(r'"name": "TaxAMC", "alternateName": \[[^\]]*\]', '"name": "TaxAMC | CA Mayank Agarwal", "alternateName": ["TaxAMC", "Agarwal Mayank & Company"]', raw, count=1)  # Option A site name (single-line schema form)
+        raw = re.sub(r'"name":\s*"TaxAMC",\s*"alternateName":\s*(?:"Agarwal Mayank & Company"|\[[^\]]*\])', '"name": "TaxAMC | CA Mayank Agarwal", "alternateName": ["TaxAMC", "Agarwal Mayank & Company"]', raw, count=1)  # Option A site name, any whitespace
+        raw = raw.replace('<li><a href="#about">About</a></li>', '<li><a href="main/about-us.html">About Us</a></li>')  # top bar About goes to the About Us page
+        raw = re.sub(r"<!-- Exit Intent Lead Magnet Popup -->.*?if \(e\.target === this\) closeExitPopup\(\);\s*\}\);\s*</script>", "", raw, flags=re.S)  # old exit-intent popup removed
         hub_cards = [dict(label=h.label, href=h.path) for h in hubs if h.published and h.slug != "industries"]
         plain = lambda t: re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html.unescape(t))).strip()
         sit = [dict(label=t, href=byid[i].path) for i, t in home_content.SITUATIONS if i in byid and byid[i].published] if home_content else []
@@ -469,8 +483,8 @@ def main():
         firm = dict(FIRM)
         firm["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "CA services", "itemListElement": [
             {"@type": "OfferCatalog", "name": c["label"], "url": SITE + "/" + c["href"]} for c in hub_cards]}
-        web = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": "TaxAMC",
-               "alternateName": "Agarwal Mayank & Company", "url": SITE + "/", "inLanguage": "en-IN", "publisher": {"@id": SITE + "/#business"}}
+        web = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": "TaxAMC | CA Mayank Agarwal",
+               "alternateName": ["TaxAMC", "Agarwal Mayank & Company"], "url": SITE + "/", "inLanguage": "en-IN", "publisher": {"@id": SITE + "/#business"}}
         faqld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": plain(f["a"])}} for f in faqs]}
         ld = "".join('\n    <script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in (firm, web, faqld))
@@ -514,6 +528,34 @@ def main():
         if os.path.isfile(src):
             write_text("main/" + name, fix_links(read(src), "main", "../", old2new))
     # ---- static policy pages written from content/_static/ (Privacy Policy)
+    _abt = os.path.join("content", "_static", "about-us.html")
+    if os.path.isfile(_abt):
+        _urla = SITE + "/main/about-us.html"
+        write_text("main/about-us.html", env.get_template("silo/page.html").render(
+            base="../", canonical=_urla, title="About Us | Agarwal Mayank & Co., Hapur CA",
+            description="About Agarwal Mayank & Company, a Chartered Accountant practice in Hapur serving clients across India: GST, income tax, company registration, ROC and accounting.",
+            h1="About Agarwal Mayank & Company", tag="ABOUT US", body_html=read(_abt),
+            crumbs=[dict(name="Home", href="../index.html"), dict(name="About Us", href="")], noindex=False,
+            hub_links=[dict(label=h.label, href="../" + h.path) for h in hubs if h.published],
+            firm_schema=json.dumps(FIRM, ensure_ascii=False),
+            page_schema=json.dumps({"@context": "https://schema.org", "@type": "AboutPage", "name": "About Us", "url": _urla}, ensure_ascii=False),
+            breadcrumb_schema=json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "About Us", "item": _urla}]}, ensure_ascii=False)))
+    _pph = os.path.join("content", "_static", "privacy-policy-hi.html")
+    if os.path.isfile(_pph):
+        _urlh = SITE + "/main/privacy-policy-hi.html"
+        write_text("main/privacy-policy-hi.html", env.get_template("silo/page.html").render(
+            base="../", canonical=_urlh, title="गोपनीयता नीति | TaxAMC", lang="hi",
+            description="taxamc.com की गोपनीयता नीति हिंदी में, DPDP अधिनियम 2023 के अनुसार: डेटा, सहमति, कुकीज़ और आपके अधिकार।",
+            h1="गोपनीयता नीति", tag="LEGAL", body_html=read(_pph),
+            crumbs=[dict(name="Home", href="../index.html"), dict(name="गोपनीयता नीति", href="")], noindex=True,
+            hub_links=[dict(label=h.label, href="../" + h.path) for h in hubs if h.published],
+            firm_schema=json.dumps(FIRM, ensure_ascii=False),
+            page_schema=json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": "गोपनीयता नीति", "url": _urlh}, ensure_ascii=False),
+            breadcrumb_schema=json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "गोपनीयता नीति", "item": _urlh}]}, ensure_ascii=False)))
     _pp = os.path.join("content", "_static", "privacy-policy.html")
     if os.path.isfile(_pp):
         _url = SITE + "/main/privacy-policy.html"

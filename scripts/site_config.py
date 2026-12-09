@@ -7,6 +7,7 @@ FIRM = {
   "description": "Chartered Accountants firm in Hapur, Uttar Pradesh providing GST, Income Tax, Company Registration, Audit, ROC Compliance and Financial Advisory services across India.",
   "url": SITE + "/", "logo": SITE + "/og-image.png", "image": SITE + "/og-image.png",
   "telephone": "+91-9045222870", "email": "contact@taxamc.com", "foundingDate": "2013",
+  "founder": {"@type": "Person", "name": "CA Mayank Agarwal", "jobTitle": "Chartered Accountant", "worksFor": {"@id": SITE + "/#business"}},
   "sameAs": ["https://share.google/pjvVhKcxdmWRRgKgv"],   # Google Business Profile (owner-supplied 2026-11-21); add LinkedIn / X when they exist
   "address": {"@type": "PostalAddress", "streetAddress": "1097, Surya Vihar, Delhi Road", "addressLocality": "Hapur",
               "addressRegion": "Uttar Pradesh", "postalCode": "245101", "addressCountry": "IN"},

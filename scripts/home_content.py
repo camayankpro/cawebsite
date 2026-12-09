@@ -2,9 +2,8 @@
 Links are node ids from silo_map.py. A link is shown only if its page is built."""
 
 MODE = "legacy"   # "legacy" = keep the original homepage design and add SEO/AEO/GEO blocks; "template" = the simple new template (templates/silo/home.html)
-TITLE = "CA Services in India | GST, Income Tax, Company Registration | TaxAMC"
-DESCRIPTION = ("TaxAMC (Agarwal Mayank & Company) is a Chartered Accountant firm in Hapur, Uttar Pradesh serving India online: "
-               "GST, income tax, tax audit, company and LLP registration, ROC compliance and MSME finance.")
+TITLE = "CA in Hapur | GST, Income Tax, Company Registration"
+DESCRIPTION = "CA Mayank Agarwal leads Agarwal Mayank & Company, Chartered Accountants in Hapur. GST, Income Tax, Company Registration, Accounting, Trademark and ROC compliance, online across India."
 
 # (node id, link text) - the "Find help for your situation" chips
 SITUATIONS = [

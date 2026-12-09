@@ -32,7 +32,7 @@ def url_to_file(url, page):
 FORBIDDEN = [
     (r"\bwe\s+guarantee|\bguarantee(?:d|s)?\s+(?:results?|success|approval|refunds?|savings|outcomes?|delivery|response|acceptance|rankings?)|money[- ]back guarantee|\b(?:response|approval|results?|success|delivery|refund|savings)\s+(?:is\s+|are\s+)?guaranteed", "promotional 'guarantee' claim (ICAI advertising rules)"),
     (r"100\s*%\s*(success|approval|safe)", "success/approval claim"),
-    (r"(?<!Agarwal )\bMayank\b", "personal name (CTAs must use TaxAMC CA or the firm name)"),
+    (r"(?<!Agarwal )\bMayank\b", "personal name (CTAs must use TaxAMC CA or the firm name)", "main/about-us.html"),
     (r"\b(best|top|No\.?\s*1|number one)\s+(CA|chartered accountant|firm)\b", "superlative self-promotion"),
     (r"\bour (fee|fees|charges|price|pricing)\b[^.]{0,40}\b(Rs\.?|INR|\u20b9)\s*[\d,]+", "firm fee amount"),
     (r"\b(starting|starts)\s+(at|from)\s+(Rs\.?|INR|\u20b9)\s*[\d,]+", "'starting from' price"),
@@ -66,7 +66,10 @@ for p in plist:
         try: json.loads(blk)
         except Exception as ex: E(p, "invalid JSON-LD: %s" % str(ex)[:60])
     # forbidden phrases
-    for rx, why in FORBIDDEN:
+    for rule in FORBIDDEN:
+        rx, why = rule[0], rule[1]
+        exempt = rule[2] if len(rule) > 2 else None   # page allowed to use this rule's pattern (e.g. founder profile)
+        if exempt and p == exempt: continue
         mm = re.search(rx, text, re.I)
         if mm:
             s = max(0, mm.start() - 30); E(p, "%s: ...%s..." % (why, re.sub(r"\s+", " ", text[s:mm.end() + 30]).strip()))
