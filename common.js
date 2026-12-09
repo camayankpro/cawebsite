@@ -5,7 +5,7 @@ var TX_BASE = (function () {
   var dirs = window.location.pathname.split('/').slice(0, -1);
   var idx = -1;
   for (var i = 0; i < dirs.length; i++) {
-    if (['articles', 'main', 'services', 'gst', 'direct-tax', 'business-setup', 'corporate-compliance', 'schemes-and-finance', 'industries'].indexOf(dirs[i]) >= 0) { idx = i; break; }
+    if (['articles', 'main', 'services', 'gst', 'direct-tax', 'business-setup', 'corporate-compliance', 'schemes-and-finance', 'industries', 'freelancers-creators', 'export-international'].indexOf(dirs[i]) >= 0) { idx = i; break; }
   }
   return idx >= 0 ? new Array(dirs.length - idx + 1).join('../') : '';
 })();
