@@ -177,7 +177,7 @@ var TX_BASE = (function () {
         '</a>' +
         '<ul class="nav-links" id="navLinks">' +
           '<li><a href="' + TX_BASE + 'index.html">Home</a></li>' +
-          '<li><a href="' + TX_BASE + 'index.html#about">About</a></li>' +
+          '<li><a href="' + TX_BASE + 'main/about-us.html">About Us</a></li>' +
           '<li><a href="' + TX_BASE + 'index.html#services">Services</a></li>' +
           '<li><a href="' + TX_BASE + 'index.html#specialised">Specialised</a></li>' +
           '<li><a href="' + TX_BASE + 'main/articles.html" class="nav-articles-link">Articles</a></li>' +
@@ -228,7 +228,7 @@ var TX_BASE = (function () {
         '<div class="footer-section">' +
           '<h3>Quick Links</h3>' +
           '<a href="' + TX_BASE + 'index.html">Home</a>' +
-          '<a href="' + TX_BASE + 'index.html#about">About Us</a>' +
+          '<a href="' + TX_BASE + 'main/about-us.html">About Us</a>' +
           '<a href="' + TX_BASE + 'index.html#services">Services</a>' +
           '<a href="' + TX_BASE + 'main/articles.html">Articles</a>' +
           '<a href="' + TX_BASE + 'index.html#contact">Contact Us</a>' +
