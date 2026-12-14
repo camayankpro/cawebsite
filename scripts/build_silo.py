@@ -309,8 +309,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=".", help="folder to write the new silo folders into (default: repo root)")
     ap.add_argument("--content", default="content", help="folder with HTML for NEW pages")
-    ap.add_argument("--legacy", default=".", help="folder that holds the OLD pages the new pages are built from (default: repo root)")
+    ap.add_argument("--legacy", default="_legacy", help="folder that holds the OLD pages the new pages are built from (default: _legacy)")
     a = ap.parse_args()
+    # Safety check: stop before anything is written if the source folders are missing.
+    if (not os.path.isdir(a.content)
+            or not os.path.isfile(os.path.join(a.legacy, "index.html"))
+            or os.path.abspath(a.legacy) == os.path.abspath(".")):
+        raise SystemExit(
+            "BUILD STOPPED. No files were changed.\n"
+            "This build needs the '%s' and '%s' folders. The '%s' folder must not be the site root.\n"
+            "Run it in the toolkit folder, not in the website repository." % (a.content, a.legacy, a.legacy))
     global LEGACY
     LEGACY = a.legacy
 

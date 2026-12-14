@@ -15,7 +15,7 @@ Usage:
   python generate.py --services gst    (only GST pages)
 """
 
-import json, os, sys, csv, argparse, time
+import json, os, re, sys, csv, argparse, time
 import urllib.request, urllib.parse
 from datetime import date
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -268,6 +268,23 @@ def load_from_sheet(csv_url):
         return None
 
 
+def repair_text(value):
+    """Undo UTF-8 text that was saved as Windows-1252 in the city sheet."""
+    if isinstance(value, list):
+        return [repair_text(v) for v in value]
+    if not isinstance(value, str):
+        return value
+    def fix(match):
+        for enc in ("cp1252", "latin-1"):
+            try:
+                return match.group(0).encode(enc).decode("utf-8")
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                pass
+        return match.group(0)
+    value = re.sub("[\u00c2-\u00f4][^\x00-\x7f]{1,3}", fix, value)
+    return re.sub(r"\b[Ee]xpert (?!witness)", "", value)
+
+
 def load_cities(json_path, sheet_url=None):
     cities = None
     if sheet_url and sheet_url.strip():
@@ -480,6 +497,9 @@ def generate_pages(cities, env, output_dir, services, use_ai=False, api_key=None
                 ai_skipped += 1  # already has AI intro — skip
 
             new_html = template.render(**data, whatsapp_number=WHATSAPP_NUMBER)
+            # canonical, og:url and schema URLs must include the group folder
+            new_html = new_html.replace(f"{BASE_URL}/articles/{filename}",
+                                        f"{BASE_URL}/articles/{group_for(filename)}/{filename}")
 
             # Skip writing if file already exists and content is identical.
             # Only pages whose template or city data changed get rewritten —
@@ -657,6 +677,7 @@ def main():
             api_key = None
 
     cities    = load_cities(args.cities, args.sheet)
+    cities    = [{k: repair_text(v) for k, v in c.items()} for c in cities]
 
     print(f"\n{'='*60}")
     print(f"  TaxAMC Static Site Generator")
