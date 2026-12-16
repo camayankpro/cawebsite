@@ -43,6 +43,7 @@ def generate_pages(industries, env, output_dir):
         try:
             html = tmpl.render(**ind)
             fname = f"article-industry-{slug}.html"
+            html = html.replace(f"{BASE_URL}/articles/{fname}", f"{BASE_URL}/articles/{group_for(fname)}/{fname}")
             path  = os.path.join(output_dir, "articles", group_for(fname), fname)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(html)

@@ -110,6 +110,7 @@ def generate_pages(areas, env, output_dir):
             tmpl = env.get_template("industrial-area.html")
             html = tmpl.render(**ctx)
             fname = f"article-ca-{slug}.html"
+            html = html.replace(f"{BASE_URL}/articles/{fname}", f"{BASE_URL}/articles/{group_for(fname)}/{fname}")
             path  = os.path.join(output_dir, "articles", group_for(fname), fname)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(html)
@@ -128,6 +129,7 @@ def generate_pages(areas, env, output_dir):
                 tmpl  = env.get_template(svc["template"])
                 html  = tmpl.render(**ctx)
                 fname = f"{svc['slug_prefix']}-{slug}.html"
+                html = html.replace(f"{BASE_URL}/articles/{fname}", f"{BASE_URL}/articles/{group_for(fname)}/{fname}")
                 path  = os.path.join(output_dir, "articles", group_for(fname), fname)
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(html)

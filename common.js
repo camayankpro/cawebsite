@@ -306,9 +306,11 @@ var TX_BASE = (function () {
   }
 
   /* ── POPUP LOGIC ─────────────────────────────────────────── */
+  var POPUP_DELAY_MS = 15000;
   var _shown = false, _engaged = false, _pmsg = 'I need CA assistance.';
 
   window.initPopup = function (icon, title, msg) {
+    window._txPopupReady = true;
     _pmsg = msg;
     document.getElementById('ep-hd').innerHTML =
       '<div style="font-size:2rem;margin-bottom:7px;">' + icon + '</div>' +
@@ -321,17 +323,12 @@ var TX_BASE = (function () {
 
     function sp() {
       if (_shown || _engaged) return;
+      try { if (sessionStorage.getItem('txLeadShown')) return; sessionStorage.setItem('txLeadShown', '1'); } catch (e) {}
       _shown = true;
       document.getElementById('ep').style.display = 'flex';
     }
-    document.addEventListener('mouseleave', function (e) { if (e.clientY <= 0) sp(); });
-    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') sp(); });
-    var st = false;
-    window.addEventListener('scroll', function () {
-      if (!st && (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 120) {
-        st = true; setTimeout(sp, 1800);
-      }
-    });
+    /* Lead popup: shown once per visit, 20 seconds after the page opens. No exit or scroll trigger. */
+    setTimeout(sp, POPUP_DELAY_MS);
 
     document.getElementById('ep').addEventListener('click', function (e) { if (e.target === this) cep(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cep(); });
@@ -599,3 +596,20 @@ var TX_BASE = (function () {
     }
   });
 })();
+
+/* Services dropdown (generated file: nav-menu.js) */
+(function () {
+  var me = document.querySelector('script[src*="common.js"]');
+  if (!me) return;
+  var s = document.createElement('script');
+  s.src = me.src.replace(/common\.js.*$/, 'nav-menu.js');
+  document.head.appendChild(s);
+})();
+
+/* Lead popup on every page: pages that call initPopup themselves keep their own wording;
+   all other pages get the default after the DOM is ready. */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window._txPopupReady && window.initPopup && document.getElementById('ep-hd')) {
+    window.initPopup('\uD83D\uDCDE', 'Need Help? Contact our CA team', 'I need assistance with CA services. Please get back to me.');
+  }
+});

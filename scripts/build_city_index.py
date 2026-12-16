@@ -11,6 +11,7 @@ Titles come from each page's <h1> (or <title>), so the index always matches the 
 import argparse, html, json, os, re, sys
 from datetime import date
 from jinja2 import Environment, FileSystemLoader
+from markupsafe import Markup
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLKIT = os.path.dirname(HERE)
@@ -71,8 +72,8 @@ def page_for(root, items, name, h1, desc, rel_base):
         {"@type": "ListItem", "position": 2, "name": name, "item": url}]}, ensure_ascii=False)
     out_html = env.get_template("silo/articles.html").render(
         base=depth_base, canonical=url, title=h1 + " | TaxAMC", description=desc, h1=h1, tag="TaxAMC",
-        crumbs=crumbs, noindex=False, hub_links=hub_links(), firm_schema=json.dumps(FIRM, ensure_ascii=False),
-        page_schema=page_schema, breadcrumb_schema=crumb_schema, cards=cards, chips=chips)
+        crumbs=crumbs, noindex=False, hub_links=hub_links(), firm_schema=Markup(json.dumps(FIRM, ensure_ascii=False)),
+        page_schema=Markup(page_schema), breadcrumb_schema=Markup(crumb_schema), cards=cards, chips=chips)
     out = os.path.join(root, *rel_base.split("/"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(out_html)

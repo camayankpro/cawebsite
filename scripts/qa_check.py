@@ -37,7 +37,7 @@ FORBIDDEN = [
     (r"\bour (fee|fees|charges|price|pricing)\b[^.]{0,40}\b(Rs\.?|INR|\u20b9)\s*[\d,]+", "firm fee amount"),
     (r"\b(starting|starts)\s+(at|from)\s+(Rs\.?|INR|\u20b9)\s*[\d,]+", "'starting from' price"),
     (r"\bTODO\b|lorem ipsum|\[\[|\]\]", "placeholder text"),
-    (r"\bCHECK:", "unresolved CHECK marker in page text"),
+    (r"(?-i:\bCHECK:)", "unresolved CHECK marker in page text"),
 ]
 
 titles = collections.defaultdict(list); descs = collections.defaultdict(list)

@@ -646,3 +646,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Services dropdown and homepage fallback list
+import build_menu
+build_menu.main(".")
