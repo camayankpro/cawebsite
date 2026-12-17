@@ -287,6 +287,9 @@ body { font-family: 'Poppins', sans-serif; color: #333; background: #f5f7fa; }
     .mb-btn svg { width: 20px; height: 20px; fill: #fff; flex: none; }
     .mb-wa { background: var(--wa-green); }
     .mb-call { background: var(--accent); }
+    .mb-mail { background: var(--primary); }
+    .mb-btn { font-size: 0.95rem; min-width: 0; }
+    .mb-btn span { white-space: nowrap; }
     /* keep the footer clear of the bar (padding on the dark footer, so no light strip shows below it) */
     body.has-mobile-bar { padding-bottom: 0; }
     body.has-mobile-bar .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }

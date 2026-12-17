@@ -198,6 +198,7 @@ var TX_BASE = (function () {
     '.contact-cluster a:hover{transform:scale(1.12);box-shadow:0 6px 20px rgba(0,0,0,.35)}' +
     '.contact-cluster a svg{width:26px;height:26px;fill:#fff}' +
     '.cc-wa{background:#25D366}.cc-call{background:var(--primary)}.cc-mail{background:var(--accent)}' +
+    '@media(max-width:768px){.contact-cluster{display:none}}' +
     '@media(max-width:600px){.contact-cluster{bottom:16px;right:16px;gap:10px}.contact-cluster a{width:48px;height:48px}.contact-cluster a svg{width:22px;height:22px}}' +
     '</style>';
   document.head.insertAdjacentHTML('beforeend', CLUSTER_CSS);
@@ -306,7 +307,7 @@ var TX_BASE = (function () {
   }
 
   /* ── POPUP LOGIC ─────────────────────────────────────────── */
-  var POPUP_DELAY_MS = 15000;
+  var POPUP_DELAY_MS = 10000;
   var _shown = false, _engaged = false, _pmsg = 'I need CA assistance.';
 
   window.initPopup = function (icon, title, msg) {
@@ -401,7 +402,10 @@ var TX_BASE = (function () {
                   '<span>WhatsApp</span></a>' +
                 '<a class="mb-btn mb-call" data-loc="sticky_bar" href="tel:+919045222870">' +
                   '<svg width="26" height="26" fill="#fff" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C9.4 21 3 14.6 3 7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>' +
-                  '<span>Call</span></a>';
+                  '<span>Call</span></a>' +
+                '<a class="mb-btn mb-mail" data-loc="sticky_bar" href="mailto:contact@taxamc.com?subject=CA%20Services%20Enquiry">' +
+                  '<svg width="22" height="22" fill="#fff" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>' +
+                  '<span>Email</span></a>';
             document.body.appendChild(bar);
             document.body.classList.add('has-mobile-bar');
             initMobileBar(bar);

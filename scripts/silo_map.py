@@ -94,6 +94,7 @@ HUBS = [
         source=A+"itr/article-capital-gains-tax.html",
         spokes=[
          dict(slug="real-estate-taxation", label="Real Estate Taxation", source=A+"loans/article-real-estate-taxation.html"),
+         dict(slug="nri-property-sale-tds", label="TDS on NRI Property Sale", source=None),
          dict(slug="section-54-property-exemption", label="Saving Tax on Property Sale (Section 54 / 54F)", source=None),
          dict(slug="1-percent-property-tds-26qb", label="1% TDS on Property Purchase (Form 26QB)", source=None),
          dict(slug="shares-and-crypto", label="Tax on Shares, Mutual Funds & Crypto", source=None),
@@ -120,6 +121,7 @@ HUBS = [
          dict(slug="tds-on-salary", label="TDS on Salary", source=A+"tds/article-tds-on-salary.html"),
          dict(slug="tds-returns", label="TDS Return Filing", source=A+"tds/article-tds-returns.html"),
          dict(slug="traces-default-resolution", label="TDS Defaults on TRACES", source=None),
+         dict(slug="tan-registration", label="TAN Registration and Correction", source=None),
          dict(slug="tds-tcs-compliance", label="TDS & TCS Compliance Calendar", source=A+"tds/article-tds-tcs-compliance.html"),
         ]),
    dict(slug="litigation", label="Income Tax Notices, Scrutiny & Appeals", anchor="income tax notice reply and litigation services",
@@ -281,6 +283,7 @@ HUBS = [
         source=A+"loans/article-loan-consultancy.html",
         spokes=[
          dict(slug="project-report-cma", label="Project Report & CMA Data", source=A+"other/article-project-report-cma.html"),
+         dict(slug="turnover-certificate", label="CA Turnover Certificate", source=None),
          dict(slug="machinery-loan-project-reports", label="Detailed Project Reports (DPR) for Machinery Loans", source=None),
          dict(slug="unsecured-loan-eligibility", label="Improving Balance Sheet Ratios for Unsecured Loans", source=None),
          dict(slug="business-loan-documents-required", label="Documents Required for a Business Loan", source=None),
@@ -369,3 +372,12 @@ LEGACY_ALIASES = {
   "services/service-digital.html": "business-setup/private-limited/digital-signature",
   "main/ca-in-hapur.html": None,   # kept as a normal page under main/
 }
+
+# Specialised menu and section: add a new specialised service here and run the build; the menu updates itself.
+SPECIALISED = [
+    dict(label="Close a Company Not Commenced", url="corporate-compliance/company-closure/closure-not-commenced/", desc="Strike-off for companies that never started business."),
+    dict(label="Close a Company with Unfiled Forms", url="corporate-compliance/company-closure/closure-filings-pending/", desc="Catch-up filings, then strike-off with the ROC."),
+    dict(label="Close a Pvt Ltd Company", url="corporate-compliance/company-closure/closure-filings-done/", desc="Strike-off for companies that have filed all forms."),
+    dict(label="LLP Change of Partner", url="business-setup/llp/change-partner/", desc="Change of partner in an LLP, with the required filings."),
+    dict(label="LLP to Pvt Ltd Conversion", url="business-setup/llp/llp-to-pvt-ltd/", desc="Convert your LLP into a private limited company."),
+]
