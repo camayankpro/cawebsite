@@ -46,6 +46,7 @@ HUBS = [
          dict(slug="e-way-bill", label="E-way Bill", source=A+"gst/article-eway-bill.html"),
          dict(slug="input-tax-credit", label="Input Tax Credit & Reconciliation", source=A+"gst/article-input-tax-credit.html"),
          dict(slug="hsn-code", label="HSN Code under GST", source=A+"gst/article-gst-hsn-code.html"),
+         dict(slug="itc-02-transfer", label="GST ITC-02 Transfer of Credit", source=None),
          dict(slug="refund", label="GST Refund", source=A+"gst/article-gst-refund.html"),
          dict(slug="180-day-payment-rule", label="180-Day Supplier Payment Rule (Rule 37 ITC Reversal)", source=None),
          dict(slug="gstr-9-annual-return", label="Annual Return GSTR-9 and GSTR-9C", source=None),

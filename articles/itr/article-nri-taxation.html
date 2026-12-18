@@ -154,7 +154,7 @@ var _s=false,_e=false,_m='I need CA assistance.';
 function initPopup(ic,ti,ms){_m=ms;document.getElementById('ep-hd').innerHTML='<div style="font-size:2rem;margin-bottom:7px;">'+ic+'</div><h2 style="color:white;font-size:1.1rem;font-weight:700;line-height:1.35;margin:0;font-family:Poppins,sans-serif;">'+ti+'</h2><p style="color:rgba(255,255,255,0.72);font-size:0.78rem;margin-top:5px;font-family:Poppins,sans-serif;">Fill in your details and we will get back to you.</p>';
 document.querySelectorAll('a[href^="https://wa.me"]').forEach(function(l){l.addEventListener('click',function(){_e=true;});});
 function sp(){if(_s||_e)return;_s=true;document.getElementById('ep').style.display='flex';}
-setTimeout(sp,10000);
+setTimeout(sp,15000);
 
 
 }

@@ -307,7 +307,7 @@ var TX_BASE = (function () {
   }
 
   /* ── POPUP LOGIC ─────────────────────────────────────────── */
-  var POPUP_DELAY_MS = 10000;
+  var POPUP_DELAY_MS = 15000;
   var _shown = false, _engaged = false, _pmsg = 'I need CA assistance.';
 
   window.initPopup = function (icon, title, msg) {

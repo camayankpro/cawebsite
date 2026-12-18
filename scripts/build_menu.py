@@ -115,11 +115,10 @@ function init(){
     [].forEach.call(list.querySelectorAll('.tx-dd .tx-fly'),function(f){f.parentNode.classList.add('tx-open');var b=f.parentNode.querySelector('.tx-arrow');if(b)b.setAttribute('aria-expanded','true')});
   } else if(svc){
     /* Desktop: Services opens on page load and closes after 5 seconds unless the visitor acts on it. */
-    var touched=false,t=setTimeout(function(){if(!touched)svc.classList.remove('tx-open')},5000);
+    var touched=false,t=null,o=setTimeout(function(){if(touched)return;svc.classList.add('tx-open');t=setTimeout(function(){if(!touched)svc.classList.remove('tx-open')},5000)},5000);
     ['mouseenter','click','focusin','keydown','touchstart'].forEach(function(ev){
-      svc.addEventListener(ev,function(){touched=true;clearTimeout(t)},{passive:true});
+      svc.addEventListener(ev,function(){touched=true;clearTimeout(o);clearTimeout(t)},{passive:true});
     });
-    svc.classList.add('tx-open');
   }
   var close=el('li','');var cb=el('button','tx-close','\u2715 Close menu');cb.type='button';
   cb.addEventListener('click',function(){var bg=document.getElementById('burgerMenu');if(bg)bg.click()});
