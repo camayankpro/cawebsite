@@ -3,7 +3,7 @@
 List the folder and file structure of the built site.
 
 Usage:
-    python3 list_structure.py <folder> [output.txt]
+    python3 list_structure.py F:\Github\cawebsite structure.txt
 
 Prints a tree of the folder. If an output file is given, the same tree
 is also saved there so it can be shared.
