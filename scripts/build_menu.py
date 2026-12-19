@@ -44,7 +44,6 @@ CSS = """
 .nav-links .tx-direct a{padding-left:30px;font-size:.84rem}
 .tx-arrow{background:none;border:0;cursor:pointer;padding:10px 16px;color:#111;font-size:1.25rem;line-height:1;min-width:44px;min-height:44px}
 .tx-grp{break-inside:avoid;margin-bottom:8px}.tx-grp strong{display:block;font-size:.76rem;color:#FF3333;margin:4px 0}
-.tx-close{display:none}
 @media (max-width:BPpx){
 .tx-dd{width:100%}.nav-links.active{overflow-y:auto}
 .tx-panel,.tx-fly{position:static;box-shadow:none;width:100%;min-width:0;max-height:none;padding:4px 0}
@@ -55,7 +54,6 @@ CSS = """
 .nav-links .tx-direct a{font-size:1rem;padding:10px 0 10px 30px}
 .nav-links .tx-fly a{font-size:1rem;padding:9px 0}
 .tx-grp strong{font-size:.85rem}
-.tx-close{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;font:inherit;font-weight:600;color:#FF3333;padding:14px 0;cursor:pointer}
 }
 """.replace("BP", str(BP))
 
@@ -112,17 +110,18 @@ function init(){
   if(mobile()){
     /* Phone: Services, its hubs and Specialised start expanded, one level deep. */
     [svc,spec].forEach(function(d){if(d){d.classList.add('tx-open')}});
-    [].forEach.call(list.querySelectorAll('.tx-dd .tx-fly'),function(f){f.parentNode.classList.add('tx-open');var b=f.parentNode.querySelector('.tx-arrow');if(b)b.setAttribute('aria-expanded','true')});
   } else if(svc){
-    /* Desktop: Services opens on page load and closes after 5 seconds unless the visitor acts on it. */
-    var touched=false,t=null,o=setTimeout(function(){if(touched)return;svc.classList.add('tx-open');t=setTimeout(function(){if(!touched)svc.classList.remove('tx-open')},5000)},5000);
+    /* Desktop: Services auto-opens once per browser (across tabs), then stays closed on later pages.
+       It opens 5 seconds after load, stays 5 seconds, and closes unless the visitor acts on it. */
+    var KEY='tx_svc_seen',seen=false;
+    try{seen=localStorage.getItem(KEY)==='1'}catch(e){try{seen=sessionStorage.getItem(KEY)==='1'}catch(e2){}}
+    function markSeen(){try{localStorage.setItem(KEY,'1')}catch(e){try{sessionStorage.setItem(KEY,'1')}catch(e2){}}}
+    var touched=false,t=null,o=null;
+    if(!seen){o=setTimeout(function(){if(touched)return;markSeen();svc.classList.add('tx-open');t=setTimeout(function(){if(!touched)svc.classList.remove('tx-open')},5000)},5000)}
     ['mouseenter','click','focusin','keydown','touchstart'].forEach(function(ev){
       svc.addEventListener(ev,function(){touched=true;clearTimeout(o);clearTimeout(t)},{passive:true});
     });
   }
-  var close=el('li','');var cb=el('button','tx-close','\u2715 Close menu');cb.type='button';
-  cb.addEventListener('click',function(){var bg=document.getElementById('burgerMenu');if(bg)bg.click()});
-  close.appendChild(cb);list.insertBefore(close,list.firstChild);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
