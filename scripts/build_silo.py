@@ -383,6 +383,12 @@ def main():
 
         if n.kind == "hub":
             ctx.update(hub_slug=n.slug, hub_label=n.label, page_type="hub")
+            groups = []
+            for pil in kids:
+                sp = [c for c in pil.children if c.published]
+                if sp:
+                    groups.append(dict(label=pil.label, href=base + pil.path, spokes=[card(c, base) for c in sp]))
+            ctx.update(groups=groups)
             title = n.d.get("title", n.label)
             ctx.update(title=fit_title(title + " | TaxAMC", n.label), description=short(n.intro, 155), h1=title, tag=n.label,
                        intro=n.intro, children=[card(k, base) for k in kids], body_html="",

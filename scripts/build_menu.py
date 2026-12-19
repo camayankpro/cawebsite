@@ -18,9 +18,23 @@ def label(slug):
     for a, b in FIX.items(): t = t.replace(a, b)
     return t
 
+ROOT = "."
+
+def built(path):
+    """A spoke appears in the menu only if its page exists on disk (built by build_silo.py)."""
+    return os.path.exists(os.path.join(ROOT, path, "index.html"))
+
 def services():
-    out = [{"t": h["label"], "u": h["slug"] + "/",
-            "g": [{"t": "", "l": [[p["label"], "%s/%s/" % (h["slug"], p["slug"])] for p in h["pillars"]]}]} for h in m.HUBS]
+    out = []
+    for h in m.HUBS:
+        groups = []
+        for p in h["pillars"]:
+            links = [[s["label"], "%s/%s/%s/" % (h["slug"], p["slug"], s["slug"])]
+                     for s in p.get("spokes", [])
+                     if built("%s/%s/%s" % (h["slug"], p["slug"], s["slug"]))]
+            if links:
+                groups.append({"t": p["label"], "l": links})
+        out.append({"t": h["label"], "u": h["slug"] + "/", "g": groups})
     out.append({"t": "Industries", "u": "industries/", "all": 1,
                 "g": [{"t": g, "l": [[label(s), "industries/%s/" % s] for s in slugs.split()]} for g, slugs in GROUPS]})
     return out
@@ -163,6 +177,8 @@ def update_home_specialised(path):
     return False
 
 def main(root="."):
+    global ROOT
+    ROOT = root
     serv, spec = services(), specialised()
     js = (JS.replace("__SERV__", json.dumps(serv, ensure_ascii=False)).replace("__SPEC__", json.dumps(spec, ensure_ascii=False))
             .replace("__CSS__", json.dumps(CSS)).replace("__BP__", str(BP)))
