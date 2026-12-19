@@ -5,8 +5,8 @@
   <p>{{ intro }}</p>
   <div class="box"><p>&#128161; <strong>Need help? Our CA team is ready to assist.</strong> <a class="inline-link" href="{{ wa_url }}">Send an enquiry on WhatsApp &rarr;</a></p></div>
   <h2>{{ section_heading }}</h2>
-  {% if groups %}{% for g in groups %}<h3><a href="{{ g.href }}">{{ g.label }}</a></h3>
-  {{ cards(g.spokes) }}
+  {% if groups %}{% for g in groups %}{{ cards([g.card]) }}
+  {% if g.spokes %}{{ cards(g.spokes) }}{% endif %}
   {% endfor %}{% else %}{{ cards(children) }}{% endif %}
   {% if body_html %}{{ body_html|safe }}{% endif %}
   {% include "silo/_lead.html" %}

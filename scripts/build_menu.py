@@ -32,8 +32,9 @@ def services():
             links = [[s["label"], "%s/%s/%s/" % (h["slug"], p["slug"], s["slug"])]
                      for s in p.get("spokes", [])
                      if built("%s/%s/%s" % (h["slug"], p["slug"], s["slug"]))]
-            if links:
-                groups.append({"t": p["label"], "l": links})
+            pillar_path = "%s/%s" % (h["slug"], p["slug"])
+            if links or built(pillar_path):
+                groups.append({"t": p["label"], "u": pillar_path + "/", "l": links})
         out.append({"t": h["label"], "u": h["slug"] + "/", "g": groups})
     out.append({"t": "Industries", "u": "industries/", "all": 1,
                 "g": [{"t": g, "l": [[label(s), "industries/%s/" % s] for s in slugs.split()]} for g, slugs in GROUPS]})
@@ -100,7 +101,7 @@ function buildServices(panel,closeSubs){
     else{
       var b=el('button','tx-arrow','\u25B8'),fly=el('div','tx-fly'+(h.all?' tx-wide':''));
       b.type='button';b.setAttribute('aria-label','Show '+h.t);b.setAttribute('aria-expanded','false');
-      h.g.forEach(function(g){var box=el('div','tx-grp');if(g.t)box.appendChild(el('strong','',g.t));g.l.forEach(function(p){box.appendChild(link(p[0],p[1]))});fly.appendChild(box)});
+      h.g.forEach(function(g){var box=el('div','tx-grp');if(g.t){var hd=el('strong','');if(g.u){var ha=document.createElement('a');ha.href=BASE+g.u;ha.textContent=g.t;ha.style.color='inherit';ha.style.textDecoration='none';hd.appendChild(ha)}else{hd.textContent=g.t}box.appendChild(hd)}g.l.forEach(function(p){box.appendChild(link(p[0],p[1]))});fly.appendChild(box)});
       if(h.all)fly.appendChild(link('View all industries \u2192',h.u));
       row.appendChild(b);li.appendChild(fly);
       b.addEventListener('click',function(){var on=!li.classList.contains('tx-open');if(!mobile())closeSubs(li);li.classList.toggle('tx-open',on);b.setAttribute('aria-expanded',on)});

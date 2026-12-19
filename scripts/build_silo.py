@@ -386,8 +386,8 @@ def main():
             groups = []
             for pil in kids:
                 sp = [c for c in pil.children if c.published]
-                if sp:
-                    groups.append(dict(label=pil.label, href=base + pil.path, spokes=[card(c, base) for c in sp]))
+                if sp or pil.published:
+                    groups.append(dict(label=pil.label, href=base + pil.path, card=card(pil, base), spokes=[card(c, base) for c in sp]))
             ctx.update(groups=groups)
             title = n.d.get("title", n.label)
             ctx.update(title=fit_title(title + " | TaxAMC", n.label), description=short(n.intro, 155), h1=title, tag=n.label,
@@ -404,6 +404,10 @@ def main():
             desc = fit_desc(pg["description"]) if pg else short(n.intro, 155)
             h1 = pg["h1"] if pg else n.label
             hubnode = chain[0]
+            sib = []
+            if n.kind == "pillar" and n.parent is not None:
+                sib = [card(q, base) for q in n.parent.children if q is not n and q.published]
+            ctx.update(sibling_pillars=sib, sibling_hub=(n.parent.label if n.parent is not None else ""))
             plain_body = re.sub(r"<[^>]+>", " ", body)
             act_note = pg.get("origin") is not None and (chain[0].slug == "direct-tax" or bool(ACT_RE.search(plain_body))) and "Income-tax Act, 2025" not in plain_body and chain[0].slug != "gst"
             sec_guide = section_map_2025.guide_for(plain_body) if act_note else []
